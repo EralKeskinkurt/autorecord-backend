@@ -1,0 +1,112 @@
+generator client {
+  provider = "prisma-client"
+  output   = "./client"
+  moduleFormat = "cjs"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model User {
+  id            String         @id @default(uuid())
+  email         String         @unique
+  passwordHash  String
+  name          String?
+  birthdate     DateTime?
+  phone         String?
+  avatarUrl     String?
+  avatarKey     String?
+  isActive      Boolean        @default(true)
+  memberships   Membership[]
+  createdAt     DateTime       @default(now())
+  updatedAt     DateTime       @updatedAt
+  refreshTokens RefreshToken[]
+}
+
+model Company {
+  id       String  @id @default(uuid())
+  name     String
+  slug     String  @unique
+  stripeCustomerId String?       @unique
+  isActive Boolean @default(true)
+
+  memberships  Membership[]
+  subscription Subscription?
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model Membership {
+  id        String @id @default(uuid())
+  userId    String
+  companyId String
+  role      Role
+
+  user    User    @relation(fields: [userId], references: [id])
+  company Company @relation(fields: [companyId], references: [id])
+
+  @@unique([userId, companyId])
+}
+
+model RefreshToken {
+  id        String   @id @default(uuid())
+  token     String   @unique
+  userId    String
+  revoked   Boolean  @default(false)
+  expiresAt DateTime
+  createdAt DateTime @default(now())
+
+  user User @relation(fields: [userId], references: [id])
+}
+
+model Subscription {
+  id                String             @id @default(uuid())
+  companyId         String             @unique
+  planId            String
+  status            SubscriptionStatus
+  currentPeriodEnd  DateTime
+  cancelAtPeriodEnd Boolean            @default(false)
+  stripeId          String?            @unique
+  company           Company            @relation(fields: [companyId], references: [id])
+  plan              Plan               @relation(fields: [planId], references: [id])
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model Plan {
+  id        String             @id @default(uuid())
+  name     String
+  price    Int
+  interval PlanInterval?
+
+  maxUsers Int?
+
+  canExport           Boolean @default(false)
+  canEInvoice         Boolean @default(false)
+  canMultiCurrency    Boolean @default(false)
+  canAdvancedReports  Boolean @default(false)
+  canUseAPI           Boolean @default(false)
+  canMultiCompany     Boolean @default(false)
+
+  subscriptions Subscription[]
+}
+
+enum PlanInterval {
+  MONTHLY
+  YEARLY
+}
+
+enum SubscriptionStatus {
+  ACTIVE
+  CANCELED
+  TRIAL
+}
+
+enum Role {
+  OWNER
+  ADMIN
+  USER
+}
