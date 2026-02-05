@@ -5,6 +5,7 @@ import { HttpExceptionFilter } from './common/filters/http-exeception.filter';
 import { AuthModule } from './modules/auth/auth.module';
 import { UserModule } from './modules/user/user.module';
 import { CompanyModule } from './modules/company/company.module';
+import { FilesModule } from './modules/files/files.module';
 
 @Module({
    imports: [
@@ -17,6 +18,7 @@ import { CompanyModule } from './modules/company/company.module';
       AuthModule,
       UserModule,
       CompanyModule,
+      FilesModule,
    ],
    providers: [HttpExceptionFilter],
 })

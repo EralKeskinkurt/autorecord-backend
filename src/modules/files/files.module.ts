@@ -11,6 +11,6 @@ import { AuthenticateMiddleware } from '@/common/middleware/auth.middleware';
 })
 export class FilesModule {
    configure(consumer: MiddlewareConsumer) {
-      consumer.apply(AuthenticateMiddleware).forRoutes({ path: 'file/avatar', method: RequestMethod.PUT });
+      consumer.apply(AuthenticateMiddleware).forRoutes({ path: 'files/avatar', method: RequestMethod.POST });
    }
 }

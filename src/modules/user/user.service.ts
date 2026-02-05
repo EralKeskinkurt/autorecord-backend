@@ -17,6 +17,7 @@ export class UserService {
    constructor(private prisma: PrismaService) {}
 
    async updateUser(userId: string, dto: UpdateUserDto) {
+      console.log(dto.name);
       const user = await this.prisma.user.update({
          where: { id: userId },
          data: {

@@ -1,8 +1,8 @@
-import { BadRequestException, Controller, Post, UploadedFile, UseInterceptors } from '@nestjs/common';
+import { BadRequestException, Controller, Post, Req, UploadedFile, UseInterceptors } from '@nestjs/common';
 import { FileInterceptor } from '@nestjs/platform-express';
 import { StorageService } from './storage/storage.service';
 import { PrismaService } from '@/common/database/prisma.service';
-
+import type { Request } from 'express';
 @Controller('files')
 export class FilesController {
    constructor(
@@ -21,7 +21,10 @@ export class FilesController {
          },
       }),
    )
-   async setMyAvatar(userId: string, file: Express.Multer.File) {
+   async setMyAvatar(@Req() request: Request, @UploadedFile() file: Express.Multer.File) {
+      if (!file) throw new BadRequestException('File is required');
+      console.log('id: ' + request.user.id);
+
       const stored = await this.storage.put({
          folder: 'avatars',
          originalName: file.originalname,
@@ -29,10 +32,12 @@ export class FilesController {
          buffer: file.buffer,
       });
 
-      const user = await this.prisma.user.findUnique({ where: { id: userId } });
+      const user = await this.prisma.user.findUnique({
+         where: { id: request.user.id },
+      });
 
       await this.prisma.user.update({
-         where: { id: userId },
+         where: { id: request.user.id },
          data: { avatarUrl: stored.url, avatarKey: stored.key },
       });
 
@@ -40,6 +45,6 @@ export class FilesController {
          await this.storage.delete(user.avatarKey);
       }
 
-      return stored;
+      return;
    }
 }

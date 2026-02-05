@@ -20,7 +20,7 @@ export class LocalStorageService extends StorageService {
       if (!fs.existsSync(absFolder)) fs.mkdirSync(absFolder, { recursive: true });
       fs.writeFileSync(absPath, input.buffer);
 
-      const baseUrl = process.env.APP_PUBLIC_URL || 'http://localhost:3001';
+      const baseUrl = process.env.APP_PUBLIC_URL || 'http://localhost:5000';
       const url = `${baseUrl}/uploads/${key}`;
 
       return {

@@ -10,40 +10,19 @@ export class CompanyController {
 
    @Post('create')
    async createCompany(@Req() request: Request, @Body() dto: CreateCompanyDto) {
-      try {
-         const user = await this.companyService.createCompany(request.user.id, dto);
-         return user;
-      } catch (error) {
-         throw new HttpException(
-            error.message || 'Internal server error',
-            error.status || HttpStatus.INTERNAL_SERVER_ERROR,
-         );
-      }
+      const user = await this.companyService.createCompany(request.user.id, dto);
+      return user;
    }
 
    @Patch(':id/update')
    async updateCompany(@Param('id') id: string, @Req() request: Request, @Body() dto: UpdateCompanyDto) {
-      try {
-         await this.companyService.updateCompany(id, request.user.id, dto);
-         return;
-      } catch (error) {
-         throw new HttpException(
-            error.message || 'Internal server error',
-            error.status || HttpStatus.INTERNAL_SERVER_ERROR,
-         );
-      }
+      await this.companyService.updateCompany(id, request.user.id, dto);
+      return;
    }
 
    @Get(':id/list')
    async listCompany(@Req() request: Request) {
-      try {
-         const company = await this.companyService.listCompanys(request.user.id);
-         return company;
-      } catch (error) {
-         throw new HttpException(
-            error.message || 'Internal server error',
-            error.status || HttpStatus.INTERNAL_SERVER_ERROR,
-         );
-      }
+      const company = await this.companyService.listCompanys(request.user.id);
+      return company;
    }
 }
