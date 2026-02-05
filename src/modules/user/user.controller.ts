@@ -13,7 +13,6 @@ export class UserController {
 
    @Put('update')
    async updateUser(@Body() dto: UpdateUserDto, @Req() request: Request) {
-      console.log(dto);
       const user = await this.userService.updateUser(request.user.id, dto);
       return user;
    }

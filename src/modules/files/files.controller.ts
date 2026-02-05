@@ -23,7 +23,6 @@ export class FilesController {
    )
    async setMyAvatar(@Req() request: Request, @UploadedFile() file: Express.Multer.File) {
       if (!file) throw new BadRequestException('File is required');
-      console.log('id: ' + request.user.id);
 
       const stored = await this.storage.put({
          folder: 'avatars',
