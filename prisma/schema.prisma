@@ -22,6 +22,8 @@ model User {
   createdAt     DateTime       @default(now())
   updatedAt     DateTime       @updatedAt
   refreshTokens RefreshToken[]
+  emailChangeRequests EmailChangeRequest[]
+  @@index([email])
 }
 
 model Company {
@@ -92,6 +94,38 @@ model Plan {
   canMultiCompany     Boolean @default(false)
 
   subscriptions Subscription[]
+}
+
+model EmailChangeRequest {
+  id        String            @id @default(cuid())
+  userId    String
+  user      User              @relation(fields: [userId], references: [id], onDelete: Cascade)
+  oldEmail  String
+  newEmail  String
+  oldCodeHash String
+  newCodeHash String? 
+  oldVerifiedAt DateTime?
+  newVerifiedAt DateTime?
+  attempts  Int               @default(0)
+  lastSentAt DateTime?        
+  expiresAt DateTime
+  status    EmailChangeStatus @default(PENDING)
+  createdAt DateTime          @default(now())
+  updatedAt DateTime          @updatedAt
+  @@index([userId, status])
+  @@index([expiresAt])
+  @@index([newEmail])
+  @@unique([newEmail, status], map: "uniq_newEmail_status")
+}
+
+enum EmailChangeStatus {
+  PENDING          // request created, waiting for verifications
+  VERIFIED_OLD     // old email code verified
+  VERIFIED_NEW     // new email code verified (if you use it)
+  COMPLETED        // email updated
+  FAILED           // verification failed (optional; you can also compute by attempts)
+  CANCELED         // canceled by user/system
+  EXPIRED          // expired (optional; you can also compute by expiresAt)
 }
 
 enum PlanInterval {

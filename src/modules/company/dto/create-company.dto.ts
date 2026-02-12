@@ -4,7 +4,7 @@ export class CreateCompanyDto {
    @IsString()
    @MaxLength(100)
    @MinLength(2)
-   name: string;
+   name!: string;
 
    @IsString()
    @MaxLength(100)

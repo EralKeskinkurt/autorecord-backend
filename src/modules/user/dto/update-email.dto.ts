@@ -1,6 +1,9 @@
-import { IsEmail } from "class-validator";
+import { IsEmail, IsString } from 'class-validator';
 
 export class UpdateEmailDto {
-    @IsEmail()
-    email: string;
+   @IsEmail()
+   newEmail!: string;
+
+   @IsString()
+   password!: string;
 }

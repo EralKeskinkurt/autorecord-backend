@@ -56,7 +56,8 @@ export const ModelName = {
   Membership: 'Membership',
   RefreshToken: 'RefreshToken',
   Subscription: 'Subscription',
-  Plan: 'Plan'
+  Plan: 'Plan',
+  EmailChangeRequest: 'EmailChangeRequest'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -157,6 +158,26 @@ export const PlanScalarFieldEnum = {
 } as const
 
 export type PlanScalarFieldEnum = (typeof PlanScalarFieldEnum)[keyof typeof PlanScalarFieldEnum]
+
+
+export const EmailChangeRequestScalarFieldEnum = {
+  id: 'id',
+  userId: 'userId',
+  oldEmail: 'oldEmail',
+  newEmail: 'newEmail',
+  oldCodeHash: 'oldCodeHash',
+  newCodeHash: 'newCodeHash',
+  oldVerifiedAt: 'oldVerifiedAt',
+  newVerifiedAt: 'newVerifiedAt',
+  attempts: 'attempts',
+  lastSentAt: 'lastSentAt',
+  expiresAt: 'expiresAt',
+  status: 'status',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type EmailChangeRequestScalarFieldEnum = (typeof EmailChangeRequestScalarFieldEnum)[keyof typeof EmailChangeRequestScalarFieldEnum]
 
 
 export const SortOrder = {

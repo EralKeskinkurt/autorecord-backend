@@ -5,7 +5,6 @@ import { UpdateEmailDto } from './dto/update-email.dto';
 import { UpdatePasswordDto } from './dto/update-password.dto';
 import { UpdateUserStatusDto } from './dto/update-user-status.dto';
 import type { Request } from 'express';
-import { FileInterceptor, NoFilesInterceptor } from '@nestjs/platform-express';
 
 @Controller('user')
 export class UserController {
@@ -19,8 +18,12 @@ export class UserController {
 
    @Put('update-email')
    async updateEmail(@Req() request: Request, @Body() dto: UpdateEmailDto) {
-      const user = await this.userService.updateEmail(request.user.id, dto);
-      return user;
+      await this.userService.updateEmail(request.user.id, dto);
+   }
+
+   @Put('verify-email-change')
+   async verifyEmailChange(@Req() request: Request, @Body() body: { code: string }) {
+      await this.userService.verifyEmailChange(request.user.id, body.code);
    }
 
    @Put('update-password')

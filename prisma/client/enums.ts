@@ -9,6 +9,19 @@
 * 🟢 You can import this file directly.
 */
 
+export const EmailChangeStatus = {
+  PENDING: 'PENDING',
+  VERIFIED_OLD: 'VERIFIED_OLD',
+  VERIFIED_NEW: 'VERIFIED_NEW',
+  COMPLETED: 'COMPLETED',
+  FAILED: 'FAILED',
+  CANCELED: 'CANCELED',
+  EXPIRED: 'EXPIRED'
+} as const
+
+export type EmailChangeStatus = (typeof EmailChangeStatus)[keyof typeof EmailChangeStatus]
+
+
 export const PlanInterval = {
   MONTHLY: 'MONTHLY',
   YEARLY: 'YEARLY'

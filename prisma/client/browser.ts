@@ -47,3 +47,8 @@ export type Subscription = Prisma.SubscriptionModel
  * 
  */
 export type Plan = Prisma.PlanModel
+/**
+ * Model EmailChangeRequest
+ * 
+ */
+export type EmailChangeRequest = Prisma.EmailChangeRequestModel

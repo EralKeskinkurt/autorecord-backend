@@ -1,25 +1,32 @@
 {
    "compilerOptions": {
-      "module": "nodenext",
-      "moduleResolution": "nodenext",
+      "target": "ES2022",
+
+      "module": "NodeNext",
+      "moduleResolution": "NodeNext",
       "resolvePackageJsonExports": true,
-      "esModuleInterop": true,
-      "isolatedModules": true,
+
+      "outDir": "./dist",
+      "sourceMap": true,
       "declaration": true,
       "removeComments": true,
-      "emitDecoratorMetadata": true,
-      "experimentalDecorators": true,
-      "allowSyntheticDefaultImports": true,
-      "target": "es2022",
-      "sourceMap": true,
-      "outDir": "./dist",
       "incremental": true,
-      "skipLibCheck": true,
+
+      "experimentalDecorators": true,
+      "emitDecoratorMetadata": true,
+
+      "strict": true,
       "strictNullChecks": true,
+      "strictPropertyInitialization": true,
+
+      "noImplicitAny": true,
+      "noUncheckedIndexedAccess": true,
+
+      "esModuleInterop": true,
+      "allowSyntheticDefaultImports": true,
+
       "forceConsistentCasingInFileNames": true,
-      "noImplicitAny": false,
-      "strictBindCallApply": false,
-      "noFallthroughCasesInSwitch": false,
+      "skipLibCheck": true,
       "paths": {
          "@/*": ["./src/*"]
       }

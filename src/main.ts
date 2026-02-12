@@ -18,7 +18,6 @@ async function bootstrap() {
 
    app.useGlobalPipes(new ValidationPipe({ whitelist: true, transform: true }));
    app.use(cookieParser());
-   app.use(bodyParser.json());
 
    app.useStaticAssets(join(process.cwd(), 'uploads'), {
       prefix: '/uploads/',

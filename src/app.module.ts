@@ -6,6 +6,7 @@ import { AuthModule } from './modules/auth/auth.module';
 import { UserModule } from './modules/user/user.module';
 import { CompanyModule } from './modules/company/company.module';
 import { FilesModule } from './modules/files/files.module';
+import { MailModule } from './modules/mail/mail.module';
 
 @Module({
    imports: [
@@ -19,6 +20,7 @@ import { FilesModule } from './modules/files/files.module';
       UserModule,
       CompanyModule,
       FilesModule,
+      MailModule,
    ],
    providers: [HttpExceptionFilter],
 })
