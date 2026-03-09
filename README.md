@@ -6,7 +6,7 @@ Tech Stack:
 - NestJS
 - TypeScript
 - Prisma ORM
-- MySQL
+- Postgre Sql
 
 Features:
 - Authentication (JWT)
